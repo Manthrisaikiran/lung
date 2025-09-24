@@ -1,0 +1,431 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lung Cancer Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Welcome to Lung Cancer Detection System</h1>
+
+    <!-- Prediction Form -->
+    <!-- <form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+        <label>Patient Name:</label>
+        <input type="text" name="patient_name" required><br><br>
+
+        <label>Age:</label>
+        <input type="number" name="age" required><br><br>
+
+        <label>Gender:</label>
+        <select name="gender" required>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select><br><br>
+
+        <label>Smoking History:</label>
+        <input type="text" name="smoking_history"><br><br>
+
+        <label>Family History:</label>
+        <input type="text" name="family_history"><br><br>
+
+        <label>Upload Lung Scan Image:</label>
+        <input type="file" name="image" accept="image/*" required><br><br>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    <hr>
+
+    Admin Login Button -->
+    <!-- <a href="{{ url_for('login') }}">
+        <button type="button">Admin Login</button>
+    </a>
+
+</body>
+</html> -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lung Cancer Prediction System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        .hero {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .card {
+            border-radius: 15px;
+            background-color: #ffffff10;
+            backdrop-filter: blur(8px);
+            color: #fff;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            margin-top: auto;
+            background: rgba(0,0,0,0.8);
+        }
+        .form-label {
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+  
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">Lung Cancer Prediction</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    {% if 'admin' in session %}
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('logout') }}">Logout</a></li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Admin Login</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="hero">
+        <div class="container">
+            <h1 class="text-white">Early Detection Saves Lives</h1>
+            <p class="lead text-light mb-4">Upload your medical image and patient details to predict lung cancer type with AI assistance.</p>
+
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="card shadow-lg p-4">
+                        <form action="{{ url_for('predict') }}" method="POST" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label for="patient_name" class="form-label">Patient Name</label>
+                                <input type="text" class="form-control" name="patient_name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="age" class="form-label">Age</label>
+                                <input type="number" class="form-control" name="age" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Gender</label>
+                                <select class="form-select" name="gender" required>
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Smoking History</label>
+                                <select class="form-select" name="smoking_history" required>
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Family History</label>
+                                <select class="form-select" name="family_history" required>
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="image" class="form-label">Upload Lung Image</label>
+                                <input type="file" class="form-control" name="image" accept="image/*" required>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Predict Now</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+   
+    <footer>
+        <p class="mb-0">&copy; {{ datetime.utcnow().year }} Lung Cancer Prediction System. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+ -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lung Cancer Prediction</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .navbar {
+      background-color: rgba(0,0,0,0.8);
+    }
+    .content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+    .card {
+      border-radius: 15px;
+      background-color: #ffffff10;
+      backdrop-filter: blur(8px);
+      color: #fff;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      margin-top: auto;
+      background: rgba(0,0,0,0.8);
+    }
+  </style>
+</head>
+<body>
+
+  
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">Lung Cancer Prediction</a>
+      <div>
+        <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-sm">Admin Login</a>
+      </div>
+    </div>
+  </nav>
+
+  
+  <div class="container mt-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ 
+              'success' if category == 'success' else 
+              'danger' if category == 'danger' else 
+              'warning' if category == 'warning' else 
+              'info' 
+          }} alert-dismissible fade show shadow-sm" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <div class="content container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 col-md-9">
+        <div class="card shadow-lg p-4">
+          <h3 class="text-center mb-4">🩺 Lung Cancer Prediction</h3>
+          <form action="{{ url_for('predict') }}" method="POST" enctype="multipart/form-data">
+            
+            
+            <div class="mb-3">
+              <label class="form-label">Patient Name</label>
+              <input type="text" name="patient_name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Age</label>
+              <input type="number" name="age" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Gender</label>
+              <select name="gender" class="form-control" required>
+                <option value="">-- Select --</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Smoking History</label>
+              <select name="smoking_history" class="form-control" required>
+                <option value="">-- Select --</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Family History of Cancer</label>
+              <select name="family_history" class="form-control" required>
+                <option value="">-- Select --</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+
+            
+            <div class="mb-3">
+              <label class="form-label">Upload CT Scan Image</label>
+              <input type="file" name="image" accept="image/*" class="form-control" required>
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary">🔍 Predict</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+  <footer>
+    <p class="mb-0">&copy; {{ datetime.utcnow().year }} Lung Cancer Prediction System. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lung Cancer Detection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .navbar { background-color: #003366; }
+        .navbar-brand, .nav-link, .navbar-toggler-icon { color: #fff !important; }
+        .hero {
+            background: url("https://www.transparenttextures.com/patterns/diagmonds.png");
+            padding: 100px 20px;
+            text-align: center;
+            color: #003366;
+        }
+        .hero h1 { font-size: 3rem; font-weight: bold; }
+        .hero p { font-size: 1.2rem; margin-top: 15px; }
+        section { padding: 60px 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Lung Cancer Detection</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#predict">Predict</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/login">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    <div class="container mt-3">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Welcome to Lung Cancer Detection System</h1>
+            <p>Upload your CT scan and patient details to detect possible lung cancer types with AI assistance.</p>
+            <a href="#predict" class="btn btn-primary btn-lg mt-3">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Predict Section -->
+    <section id="predict">
+        <div class="container">
+            <h2 class="text-center text-primary mb-4">Lung Cancer Prediction</h2>
+            <div class="card shadow p-4">
+                <form action="/predict" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Patient Name</label>
+                        <input type="text" class="form-control" name="patient_name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Age</label>
+                        <input type="number" class="form-control" name="age" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Gender</label>
+                        <select class="form-select" name="gender" required>
+                            <option value="">Select...</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Smoking History</label>
+                        <select class="form-select" name="smoking_history" required>
+                            <option value="">Select...</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Family History of Cancer</label>
+                        <select class="form-select" name="family_history" required>
+                            <option value="">Select...</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Upload CT Scan</label>
+                        <input type="file" class="form-control" name="image" accept="image/*" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Predict</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
